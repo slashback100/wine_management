@@ -306,39 +306,6 @@ class PositionCave(db.Model):
             "size": self.size.label if self.size else None
         }
 
-class StockAll(db.Model):
-    __tablename__ = 'stock_all'
-    __table_args__ = {'extend_existing': True}
-    wine_id = db.Column(db.Integer,  primary_key=True)
-    quantity = db.Column(db.Integer, primary_key=True)
-    size_id = db.Column(db.Integer)
-    stored_quantity = db.Column(db.Integer)
-    
-    
-    def to_dict(self):
-        return {
-            "wine_id": self.wine_id,
-            "quantity": self.quantity,
-            "size_id": self.size_id,
-            "stored_quantity": self.stored_quantity
-        }
-
-class StockAllAgregated(db.Model):
-    __tablename__ = 'stock_all_agregated'
-    __table_args__ = {'extend_existing': True}
-    wine_id = db.Column(db.Integer,  primary_key=True)
-    quantity = db.Column(db.Integer, primary_key=True)
-    stored_quantity = db.Column(db.Integer)
-    
-    
-    def to_dict(self):
-        return {
-            "wine_id": self.wine_id,
-            "quantity": self.quantity,
-            "stored_quantity": self.stored_quantity
-        }
-
-
 class CasierCapacity(db.Model):
     __tablename__ = 'casier_capacity'
     
